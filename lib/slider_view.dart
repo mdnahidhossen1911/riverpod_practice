@@ -8,7 +8,7 @@ class SliderView extends ConsumerWidget {
   @override
   Widget build(BuildContext context, _) {
     return Scaffold(
-      appBar: AppBar(title: Text('Slider')),
+      appBar: AppBar(title: Text('Slider'),backgroundColor: Colors.red,),
       body: Center(
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.center,
