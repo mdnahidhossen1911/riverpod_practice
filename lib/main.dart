@@ -1,7 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:riverpod_practice/slider_view.dart';
 
-import 'my_home_page.dart';
+import 'counter_view.dart';
 
 void main() {
   runApp(const MyApp());
@@ -20,7 +21,7 @@ class MyApp extends StatelessWidget {
           scaffoldBackgroundColor: Colors.white,
 
         ),
-        home: const MyHomePage(),
+        home: const SliderView(),
       ),
     );
   }

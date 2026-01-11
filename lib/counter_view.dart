@@ -8,19 +8,19 @@ final number = StateProvider<int>((ref) {
   return 0;
 });
 
-class MyHomePage extends ConsumerStatefulWidget {
-  const MyHomePage({super.key});
+class CounterView extends ConsumerStatefulWidget {
+  const CounterView({super.key});
 
   @override
-  ConsumerState<MyHomePage> createState() => _MyHomePageState();
+  ConsumerState<CounterView> createState() => _MyHomePageState();
 }
 
-class _MyHomePageState extends ConsumerState<MyHomePage> {
+class _MyHomePageState extends ConsumerState<CounterView> {
   @override
   Widget build(BuildContext context) {
 
     return Scaffold(
-      body: Center(
+      body: SafeArea(
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.center,
           children: [
