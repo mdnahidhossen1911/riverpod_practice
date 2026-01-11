@@ -7,9 +7,6 @@ class SliderView extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, _) {
-
-    print('main Builder');
-
     return Scaffold(
       appBar: AppBar(title: Text('Slider')),
       body: Center(
@@ -17,17 +14,19 @@ class SliderView extends ConsumerWidget {
           crossAxisAlignment: CrossAxisAlignment.center,
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            Consumer(builder: (context, ref, child) {
-              final slider = ref.watch(sliderProvider);
-              return Container(
-                width: 200,
-                height: 200,
-                color: Colors.red.withOpacity(slider),
-              );
-            },),
             Consumer(
               builder: (context, ref, child) {
-                final number = ref.watch(sliderProvider);
+                final slider = ref.watch(sliderProvider.select((state) => state.slider));
+                return Container(
+                  width: 200,
+                  height: 200,
+                  color: Colors.red.withOpacity(slider),
+                );
+              },
+            ),
+            Consumer(
+              builder: (context, ref, child) {
+                final number = ref.watch(sliderProvider.select((state) => state.slider));
 
                 print(number);
 
@@ -36,9 +35,40 @@ class SliderView extends ConsumerWidget {
             ),
             Consumer(
               builder: (context, ref, child) {
-                return Slider(value: ref.watch(sliderProvider), onChanged: (value) {
-                  ref.read(sliderProvider.notifier).state = value;
-                });
+                final isShow = ref.watch(sliderProvider.select((value) => value.isShow)); // for state lock
+
+                print(isShow);
+
+                return Text(isShow.toString(), style: TextStyle(fontSize: 28));
+              },
+            ),
+            Consumer(
+              builder: (context, ref, child) {
+                return Slider(
+                  value: ref.watch(sliderProvider).slider,
+                  onChanged: (value) {
+                    final sateProvider = ref.read(sliderProvider.notifier);
+
+                    sateProvider.state = sateProvider.state.copyWith(
+                      slider: value,
+                    );
+                  },
+                );
+              },
+            ),
+
+            Consumer(
+              builder: (context, ref, child) {
+                return Switch(
+                  value: ref.watch(sliderProvider).isShow,
+                  onChanged: (value) {
+                    final isShowProvider = ref.read(sliderProvider.notifier);
+
+                    isShowProvider.state = isShowProvider.state.copyWith(
+                      isShow: value,
+                    );
+                  },
+                );
               },
             ),
           ],
